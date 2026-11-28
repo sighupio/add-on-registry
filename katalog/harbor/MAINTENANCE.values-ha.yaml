@@ -388,8 +388,8 @@ containerSecurityContext:
 # If service exposed via "ingress", the Nginx will not be used
 nginx:
   image:
-    repository: goharbor/nginx-photon
-    tag: v2.11.2
+    repository: docker.io/goharbor/nginx-photon
+    tag: v2.15.5
   # set the service account to be used, default if left empty
   serviceAccountName: ""
   # mount the service account token
@@ -419,8 +419,8 @@ nginx:
 
 portal:
   image:
-    repository: goharbor/harbor-portal
-    tag: v2.11.2
+    repository: docker.io/goharbor/harbor-portal
+    tag: v2.15.5
   # set the service account to be used, default if left empty
   serviceAccountName: ""
   # mount the service account token
@@ -459,8 +459,8 @@ portal:
 
 core:
   image:
-    repository: goharbor/harbor-core
-    tag: v2.11.2
+    repository: docker.io/goharbor/harbor-core
+    tag: v2.15.5
   # set the service account to be used, default if left empty
   serviceAccountName: ""
   # mount the service account token
@@ -546,8 +546,8 @@ core:
 
 jobservice:
   image:
-    repository: goharbor/harbor-jobservice
-    tag: v2.11.2
+    repository: docker.io/goharbor/harbor-jobservice
+    tag: v2.15.5
   # set the service account to be used, default if left empty
   serviceAccountName: ""
   # mount the service account token
@@ -609,16 +609,16 @@ jobservice:
 registry:
   registry:
     image:
-      repository: goharbor/registry-photon
-      tag: v2.11.2
+      repository: docker.io/goharbor/registry-photon
+      tag: v2.15.5
     resources:
       requests:
         memory: 256Mi
         cpu: 100m
   controller:
     image:
-      repository: goharbor/harbor-registryctl
-      tag: v2.11.2
+      repository: docker.io/goharbor/harbor-registryctl
+      tag: v2.15.5
     resources:
       requests:
         memory: 256Mi
@@ -697,9 +697,9 @@ trivy:
   enabled: true
   image:
     # repository the repository for Trivy adapter image
-    repository: goharbor/trivy-adapter-photon
+    repository: docker.io/goharbor/trivy-adapter-photon
     # tag the tag for Trivy adapter image
-    tag: v2.11.2
+    tag: v2.15.5
   # set the service account to be used, default if left empty
   serviceAccountName: ""
   # mount the service account token
@@ -791,8 +791,8 @@ database:
   type: internal
   internal:
     image:
-      repository: goharbor/harbor-db
-      tag: v2.11.2
+      repository: docker.io/goharbor/harbor-db
+      tag: v2.15.5
     # set the service account to be used, default if left empty
     serviceAccountName: ""
     # mount the service account token
@@ -871,8 +871,8 @@ redis:
   type: external
   internal:
     image:
-      repository: goharbor/redis-photon
-      tag: v2.11.2
+      repository: docker.io/goharbor/valkey-photon
+      tag: v2.15.5
     # set the service account to be used, default if left empty
     serviceAccountName: ""
     # mount the service account token
@@ -933,8 +933,8 @@ redis:
 
 exporter:
   image:
-    repository: goharbor/harbor-exporter
-    tag: v2.11.2
+    repository: docker.io/goharbor/harbor-exporter
+    tag: v2.15.5
   serviceAccountName: ""
   # mount the service account token
   automountServiceAccountToken: false
