@@ -16,7 +16,7 @@ images:
   - name: goharbor/trivy-adapter-photon
     newName: registry.sighup.io/fury/goharbor/trivy-adapter-photon-offline
   - name: registry.sighup.io/fury/kubectl
-    newTag: "1.33.4"
+    newTag: "v1.33.4"
 
 configMapGenerator:
   - literals:
