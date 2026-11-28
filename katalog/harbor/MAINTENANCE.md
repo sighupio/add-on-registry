@@ -19,10 +19,15 @@ helm search repo harbor/harbor --versions
 Check that the `values.yaml` file differs from the `MAINTENANCE.values.yaml` only for expected changes. If the upstream `values.yaml` contains new parameters, copy them into the `MAINTENANCE.values.yaml`.
 
 ```bash
-VERSION=v1.18.0 # v2.14.0
+VERSION=v1.19.4 # v2.15.5
 
 curl "https://raw.githubusercontent.com/goharbor/harbor-helm/refs/tags/${VERSION}/values.yaml" -o upstream.values.yaml
 ```
+
+> [!NOTE]
+>
+> When the manifests were updated to Harbor v2.15.5, the latest chart was `v1.19.4`, whose `appVersion` is 2.15.4: the chart for 2.15.5 had not been published yet.
+> The manifests were compared with `v1.19.4` and the image tags set to `v2.15.5` by hand, in `MAINTENANCE.values.yaml` too.
 
 Known customizations are:
 
@@ -42,8 +47,8 @@ Known customizations are:
 ### Download and template the Helm Chart
 
 ```bash
-VERSION=v1.18.0 #v2.14.0
-HARBOR_VERSION=v2.14.0
+VERSION=v1.19.4 #v2.15.5
+HARBOR_VERSION=v2.15.5
 rm -rf vendor
 helm template harbor harbor/harbor --version $VERSION -f MAINTENANCE.values.yaml --output-dir vendor
 for file in $(find ./vendor -type f \( -name "*.yaml" -o -name "*.yml" \)); do
@@ -67,6 +72,7 @@ The Helm chart generates the same foldering that we maintain, so you will need t
 - we prefer to generate secrets and configmaps using Kustomize generators
 - we delete all labels from the upstream-generated manifests and set them with Kustomize, with the exception of some CustomResource ( es. ServiceMonitor ) or fields ( volumeClaimTemplates ) 
 - we rewrite all images and tags using Kustomize, pointing to our registry - remember to pull new images!
+- since Harbor v2.15.2 the image of the internal Redis is `goharbor/valkey-photon` (it was `goharbor/redis-photon`); the resources are still named `redis`, as in the Helm chart
 - we stripped all of the resources from the Helm Chart's release Name prefix, which is "harbor-" by default ( es. "harbor-core" and "harbor-registry" Deployment and ConfigMap become "core" and "registry" in our manifests ). Remember to change accordingly both the resources' names, and the configurations that reference them!
 
 #### Config maps

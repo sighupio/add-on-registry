@@ -14,16 +14,16 @@
 All Harbor images are synced from [dockerhub](https://hub.docker.com/u/goharbor) into our [SIGHUP Registry](https://registry.sighup.io):
 
 * Harbor images:
-  * registry.sighup.io/fury/goharbor/harbor-core:v2.14.0
-  * registry.sighup.io/fury/goharbor/harbor-db:v2.14.0
-  * registry.sighup.io/fury/goharbor/harbor-jobservice:v2.14.0
-  * registry.sighup.io/fury/goharbor/harbor-portal:v2.14.0
-  * registry.sighup.io/fury/goharbor/redis-photon:v2.14.0
-  * registry.sighup.io/fury/goharbor/registry-photon:v2.14.0
-  * registry.sighup.io/fury/goharbor/harbor-registryctl:v2.14.0
-  * registry.sighup.io/fury/goharbor/harbor-exporter:v2.14.0
+  * registry.sighup.io/fury/goharbor/harbor-core:v2.15.5
+  * registry.sighup.io/fury/goharbor/harbor-db:v2.15.5
+  * registry.sighup.io/fury/goharbor/harbor-jobservice:v2.15.5
+  * registry.sighup.io/fury/goharbor/harbor-portal:v2.15.5
+  * registry.sighup.io/fury/goharbor/valkey-photon:v2.15.5
+  * registry.sighup.io/fury/goharbor/registry-photon:v2.15.5
+  * registry.sighup.io/fury/goharbor/harbor-registryctl:v2.15.5
+  * registry.sighup.io/fury/goharbor/harbor-exporter:v2.15.5
 * Custom images from [SIGHUP Registry]:
-  * registry.sighup.io/fury/goharbor/trivy-adapter-photon-offline:v2.14.0 (uses the upstream `goharbor/trivy-adapter-photon` as base image)
+  * registry.sighup.io/fury/goharbor/trivy-adapter-photon-offline:v2.15.5 (uses the upstream `goharbor/trivy-adapter-photon` as base image)
 
 ## Distributions
 
