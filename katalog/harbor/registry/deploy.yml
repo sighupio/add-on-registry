@@ -23,7 +23,7 @@ spec:
       terminationGracePeriodSeconds: 120
       containers:
         - name: registry
-          image: goharbor/registry-photon:v2.14.0
+          image: goharbor/registry-photon:v2.15.5
           imagePullPolicy: Always
           livenessProbe:
             httpGet:
@@ -70,7 +70,7 @@ spec:
               mountPath: /etc/registry/config.yml
               subPath: config.yml
         - name: registryctl
-          image: goharbor/harbor-registryctl:v2.14.0
+          image: goharbor/harbor-registryctl:v2.15.5
           imagePullPolicy: Always
           livenessProbe:
             httpGet:

@@ -20,7 +20,7 @@ spec:
       terminationGracePeriodSeconds: 120
       containers:
         - name: redis
-          image: goharbor/redis-photon:v2.14.0
+          image: goharbor/valkey-photon:v2.15.5
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false

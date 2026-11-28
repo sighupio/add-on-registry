@@ -19,7 +19,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: portal
-          image: goharbor/harbor-portal:v2.14.0
+          image: goharbor/harbor-portal:v2.15.5
           imagePullPolicy: Always
           resources:
             requests:

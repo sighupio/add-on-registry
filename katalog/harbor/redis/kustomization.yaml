@@ -8,8 +8,8 @@ kind: Kustomization
 namespace: registry
 
 images:
-  - name: goharbor/redis-photon
-    newName: registry.sighup.io/fury/goharbor/redis-photon
+  - name: goharbor/valkey-photon
+    newName: registry.sighup.io/fury/goharbor/valkey-photon
 
 resources:
   - sts.yml

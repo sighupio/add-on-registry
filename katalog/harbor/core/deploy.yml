@@ -19,7 +19,7 @@ spec:
       terminationGracePeriodSeconds: 120
       containers:
         - name: core
-          image: goharbor/harbor-core:v2.14.0
+          image: goharbor/harbor-core:v2.15.5
           imagePullPolicy: Always
           startupProbe:
             httpGet:
