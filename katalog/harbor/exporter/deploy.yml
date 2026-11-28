@@ -26,12 +26,18 @@ spec:
               port: 8001
             initialDelaySeconds: 300
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 1
           readinessProbe:
             httpGet:
               path: /
               port: 8001
             initialDelaySeconds: 30
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 1
           args: ["-log-level", "info"]
           envFrom:
             - configMapRef:

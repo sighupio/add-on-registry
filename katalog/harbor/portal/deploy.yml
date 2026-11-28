@@ -41,6 +41,9 @@ spec:
               port: 8080
             initialDelaySeconds: 300
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 1
           readinessProbe:
             httpGet:
               path: /
@@ -48,6 +51,9 @@ spec:
               port: 8080
             initialDelaySeconds: 1
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 1
           ports:
             - containerPort: 8080
           volumeMounts:

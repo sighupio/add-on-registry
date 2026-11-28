@@ -26,23 +26,31 @@ spec:
               path: /api/v2.0/ping
               scheme: HTTP
               port: 8080
-            failureThreshold: 360
             initialDelaySeconds: 10
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 360
+            successThreshold: 1
           livenessProbe:
             httpGet:
               path: /api/v2.0/ping
               scheme: HTTP
               port: 8080
-            failureThreshold: 2
+            initialDelaySeconds: 0
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 2
+            successThreshold: 1
           readinessProbe:
             httpGet:
               path: /api/v2.0/ping
               scheme: HTTP
               port: 8080
-            failureThreshold: 2
+            initialDelaySeconds: 0
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 2
+            successThreshold: 1
           envFrom:
             - configMapRef:
                 name: core

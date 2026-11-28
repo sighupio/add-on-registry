@@ -25,6 +25,7 @@ configMapGenerator:
       - REGISTRY_URL=http://registry:5000
       - TOKEN_SERVICE_URL=http://core/service/token
       - REGISTRY_CONTROLLER_URL=http://registry:8080
+      - REGISTRY_HTTP_CLIENT_TIMEOUT=30
       - METRIC_NAMESPACE=harbor
       - METRIC_SUBSYSTEM=jobservice
       - JOBSERVICE_WEBHOOK_JOB_MAX_RETRY=3

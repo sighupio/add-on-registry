@@ -36,11 +36,17 @@ spec:
               port: 6379
             initialDelaySeconds: 300
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 1
           readinessProbe:
             tcpSocket:
               port: 6379
             initialDelaySeconds: 1
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 1
           resources:
             requests:
               cpu: 100m

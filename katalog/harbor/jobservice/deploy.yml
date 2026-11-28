@@ -30,6 +30,9 @@ spec:
               port: 8080
             initialDelaySeconds: 300
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 1
           readinessProbe:
             httpGet:
               path: /api/v1/stats
@@ -37,6 +40,9 @@ spec:
               port: 8080
             initialDelaySeconds: 20
             periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 1
           resources:
             requests:
               cpu: 100m
