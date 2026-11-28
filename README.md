@@ -77,19 +77,23 @@ kustomize build . | kubectl apply -f -
 
 ### Upgrading
 
-Always check the [Upgrade Guide](https://goharbor.io/docs/latest/administration/upgrade/) from Harbor. Make sure that the version you are currently running is compatible with the upgrade to the version you want to install.
-
-The `Core` component of Harbor automatically runs the needed Database migrations, so normally it is sufficient to just deploy the new module version.
-
-You can make sure that the migration runs on a single Pod by:
-
-1. Scaling down to zero the existing `core` deployment: `kubectl scale deploy -n registry core --replicas 0`
-2. Apply the new version, making sure that the `replicas` of the `core` deployment is set to `1`
-3. When the migration is finished, you can set the desired number of replicas and apply again
+Always read the release notes of the module version you are installing (`docs/releases/`): they list the breaking changes and the steps that are specific to that version. Check also the [Upgrade Guide](https://goharbor.io/docs/latest/administration/upgrade/) from Harbor, and make sure that the version you are currently running can be upgraded to the one you want to install: Harbor documents the migration from the last few minor versions only (v2.15 from v2.12.0 and later).
 
 > [!WARNING]
 >
-> *Always* backup your data before attempting an upgrade!
+> *Always* backup your data before attempting an upgrade! Harbor's database schema cannot be downgraded: the backup is the only way back.
+
+The `Core` component of Harbor automatically runs the needed Database migrations when it starts. There are two ways to deploy a new module version:
+
+**With a short downtime** (recommended):
+
+1. Scale down to zero what writes to the database: `kubectl scale deploy -n registry core jobservice exporter --replicas 0`. From here Harbor is down until step 3 is done.
+2. Back up the database.
+3. Download the new module's version and apply the `kustomize` project: it also brings the replicas back. Wait for the `core` Pods to be ready. When several start together, one migrates the database and the others wait for it: its log says `The database has been migrated successfully`.
+
+**Rolling**: download the new module's version and apply the `kustomize` project. The Deployments roll one Pod at a time, the first new `core` Pod migrates the database, and Pods of the old and of the new version serve together until the rollout is done. Harbor does not document this as supported; use it only when the release notes of the version say that it was tested.
+
+After the upgrade check the version (`curl -s https://<your Harbor>/api/v2.0/systeminfo | jq .harbor_version` as an authenticated user) and the health of all the components (`/api/v2.0/health`).
 
 ### Monitoring
 
